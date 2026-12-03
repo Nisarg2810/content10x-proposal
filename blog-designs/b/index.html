@@ -192,29 +192,17 @@ function fdate(d){const [y,m,dd]=d.split('-');return (+dd)+' '+MON[+m-1]+' '+y}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function hash(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
 function initials(g){return g.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+function wrapT(t,n,max){const w=t.split(' ');const L=[];let c='';for(const x of w){if((c+' '+x).trim().length>n&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);if(L.length>max){L.length=max;L[max-1]=L[max-1].replace(/\W*\S*$/,'')+'...'}return L}
+/* Cover style copied from the /blog/ prototype: blue gradient, amber top strip, amber label, white title, round headshot placeholder */
 function thumb(p,theme){
-  const h=hash(p.t);const r=(n)=>((h>>n)&255)/255;
-  const N='#00234C',B='#2B54A1',S='#008FFF',Y='#FCCA36',M='#EFF4FB',W='#ffffff',D='#00234C';
-  let bg,fg,a2,art='';
-  switch(p.k){
-    case 'strategy':bg=N;fg=Y;a2=S;
-      art=`<circle cx="${250+r(1)*60}" cy="${70+r(3)*30}" r="70" fill="none" stroke="${fg}" stroke-width="10"/><circle cx="${250+r(1)*60}" cy="${70+r(3)*30}" r="34" fill="none" stroke="${a2}" stroke-width="10"/><circle cx="${250+r(1)*60}" cy="${70+r(3)*30}" r="9" fill="${W}"/>`;break;
-    case 'marketing':bg=B;fg=S;a2=Y;
-      art=`<rect x="200" y="${110-r(2)*40}" width="34" height="${90+r(2)*40}" fill="${a2}"/><rect x="246" y="${80-r(4)*30}" width="34" height="${120+r(4)*30}" fill="${W}"/><rect x="292" y="${40-r(6)*20}" width="34" height="${160+r(6)*20}" fill="${fg}"/>`;break;
-    case 'repurposing':bg=S;fg=N;a2=Y;
-      for(let i=0;i<10;i++){const x=180+(i%5)*38,y=40+Math.floor(i/5)*52;art+=`<rect x="${x}" y="${y}" width="28" height="40" rx="3" fill="${i==((h>>3)%10)?a2:(i%3?W:fg)}" opacity="${i%3?.9:1}"/>`}break;
-    case 'ai':bg=D;fg=S;a2=Y;
-      for(let i=0;i<6;i++)for(let j=0;j<4;j++){const on=((h>>(i+j))&3)==0;art+=`<circle cx="${190+i*30}" cy="${45+j*30}" r="${on?9:4}" fill="${on?(i+j)%2?a2:fg:'#3d5a8a'}"/>`}
-      art+=`<path d="M190 165 Q 260 ${120+r(5)*40} 340 150" stroke="${a2}" stroke-width="6" fill="none"/>`;break;
-    case 'social':bg=Y;fg=N;a2=B;
-      art=`<rect x="190" y="40" width="150" height="40" rx="20" fill="${fg}"/><rect x="220" y="94" width="130" height="40" rx="20" fill="${W}"/><rect x="200" y="148" width="${90+r(2)*40}" height="30" rx="15" fill="${a2}"/>`;break;
-    case 'interviews':bg=M;fg=N;a2=Y;
-      art=`<circle cx="270" cy="100" r="74" fill="${a2}"/><circle cx="270" cy="100" r="60" fill="${fg}"/><text x="270" y="118" text-anchor="middle" font-family="Roboto Flex,Roboto,sans-serif" font-size="50" font-weight="800" fill="${W}">${p.g?initials(p.g):'C10X'.slice(0,2)}</text>`;break;
-    default:bg=N;fg=S;a2=Y;
-      for(let i=0;i<14;i++){const hh=20+((h>>(i%24))&7)*16;art+=`<rect x="${180+i*12}" y="${100-hh/2}" width="7" height="${hh}" rx="3.5" fill="${i%4==1?a2:fg}"/>`}
-  }
-  const dark=!(p.k=='social'||p.k=='interviews');
-  return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(CAT[p.k].n)}"><rect width="360" height="200" fill="${bg}"/>${art}<text x="22" y="176" font-family="Roboto Flex,Roboto,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="${dark?'#ffffff':'#0D053D'}" opacity=".85">${esc(CAT[p.k].n.toUpperCase().slice(0,26))}</text></svg>`;
+  const h=hash(p.t);const v=h%10==0?'red':h%10==1?'light':'blue';
+  const id='g'+h;
+  const G=v=='red'?['#8d1020','#c8102e','#c8102e']:v=='light'?['#eef2fb','#e3ebf9','#d8e4f8']:['#1a357c','#2b52a8','#3576e0'];
+  const tc=v=='light'?'#1F3C88':'#ffffff';
+  const lab=(p.f=='Interview'?'EXPERT INTERVIEW':p.f=='How-to'?'HOW-TO GUIDE':'ARTICLE');
+  const L=theme=='hero'?wrapT(p.t,24,4):wrapT(p.t,22,3);
+  const tx=L.map((l,i)=>`<tspan x="16" dy="${i?22:0}">${esc(l)}</tspan>`).join('');
+  return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.t)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="${G[0]}"/><stop offset=".55" stop-color="${G[1]}"/><stop offset="1" stop-color="${G[2]}"/></linearGradient><radialGradient id="${id}a" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#f5d3b4"/><stop offset="1" stop-color="#c98f6a"/></radialGradient></defs><rect width="360" height="200" fill="url(#${id})"/><rect width="360" height="5" fill="#F5A623"/><rect x="16" y="18" width="${lab.length*7.4+16}" height="20" rx="2" fill="#F5A623"/><text x="24" y="32" font-family="Inter,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".6" fill="#2b1a00">${lab}</text><text x="16" y="70" font-family="Roboto,Inter,sans-serif" font-size="18" font-weight="700" fill="${tc}">${tx}</text><circle cx="322" cy="176" r="64" fill="url(#${id}a)"/></svg>`;
 }
 function ext(p){return p.u.startsWith('http')?' target="_blank" rel="noopener"':''}
 
