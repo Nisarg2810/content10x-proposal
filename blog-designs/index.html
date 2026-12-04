@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content 10x blog designs, round 2</title>
-<meta name="description" content="Blog designs for Content 10x: main, category, series and article pages, prepared by Elevraa.">
+<title>Content 10x blog design</title>
+<meta name="description" content="Blog design for Content 10x: main, category, series and article pages, prepared by Elevraa.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..1000&family=Roboto:wght@300;400;500;700&family=Mulish:wght@300;400;600&display=swap">
 <style>
@@ -18,7 +18,7 @@ body{margin:0;font-family:var(--fb);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 button{font:inherit}
 .hl{color:inherit}
-/* concept ribbon */
+/* top bar */
 .cr{background:#05021c;color:#c8cde0;font:500 12.5px/1.3 var(--fb);position:relative;z-index:100}
 .cr .in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cr .tag{background:var(--yellow);color:var(--navy);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
@@ -70,6 +70,12 @@ body{background:var(--mist);color:var(--body)}
 .notes div{background:#fff;border-radius:16px;padding:24px;font-size:15px;line-height:1.6}
 .notes b{display:block;font:700 19px var(--fd);color:#2B54A1;margin-bottom:6px}
 @media(max-width:860px){.notes{grid-template-columns:1fr}}
+
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:-80px}
+.four a{background:#fff;border-radius:18px;padding:26px;box-shadow:0 20px 50px rgba(13,5,61,.12);display:flex;flex-direction:column;gap:8px;transition:.2s}
+.four a:hover{transform:translateY(-4px)}
+.four b{font:700 24px var(--fd);color:#2B54A1}.four span{font-size:15px;line-height:1.5}
+@media(max-width:900px){.four{grid-template-columns:1fr 1fr}}
 
 .go a{flex:1 1 40%}
 .req{background:#fff;border-radius:20px;padding:30px 34px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
@@ -129,31 +135,24 @@ h1,h2,h3,h4{font-stretch:100%!important}
 </head>
 <body>
 <header class="hd"><div class="w"><a class="c10logo" href="#" aria-label="Content 10x"><img src="https://www.content10x.com/wp-content/uploads/2021/05/C10X-Logo-Landscape-White.png" alt="Content 10x" width="170" height="34"></a>
-<h1>Blog designs, round 2: <span class="hl" style="color:#fff">all four pages</span></h1>
-<p>Two moods, each with a main blog page, a category (hub) page, a series page and an article page. All five article pages from round 1 are still here for the team review. Post titles, topics, dates and featured picks are real.</p></div></header>
-<main class="w"><div class="cards"><div class="card"><div class="pv a"><svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="360" height="26" fill="#1E63B3"/><rect x="40" y="46" width="150" height="14" rx="3" fill="#0D053D"/><rect x="40" y="66" width="110" height="14" rx="3" fill="#0D053D"/><rect x="40" y="76" width="70" height="5" fill="#FCCA36"/><rect x="40" y="92" width="130" height="16" rx="8" fill="#EFF4FB" stroke="#E4E8F0"/><rect x="210" y="40" width="110" height="74" rx="8" fill="#2B54A1"/>
-<g fill="#EFF4FB"><rect x="40" y="122" width="44" height="12" rx="6"/><rect x="90" y="122" width="44" height="12" rx="6"/><rect x="140" y="122" width="44" height="12" rx="6"/><rect x="190" y="122" width="44" height="12" rx="6"/><rect x="240" y="122" width="44" height="12" rx="6"/><rect x="290" y="122" width="44" height="12" rx="6"/></g>
-<rect x="40" y="142" width="86" height="60" rx="6" fill="#00234C"/><rect x="136" y="142" width="86" height="60" rx="6" fill="#1E63B3"/><rect x="232" y="142" width="86" height="60" rx="6" fill="#FCCA36"/></svg></div><div class="tx"><span class="k">Mood A</span><h2>The Hub</h2><p>Clean, light and easy to scan. Built to help people find the right article fast.</p><ul><li>Main: search, topic hubs, featured posts, featured series, all posts</li><li>Category: start-here picks, every article, about this topic</li><li>Series: 7 parts in order with a one-line summary each</li><li>Article: sticky contents, key takeaways, sidebar CTA</li></ul><div class="go"><a href="a/index.html">Main blog</a><a href="a/category.html">Category</a><a href="a/series.html">Series</a><a href="a/post.html">Article</a></div></div></div><div class="card"><div class="pv c"><svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><circle cx="330" cy="0" r="140" fill="#008FFF" opacity=".18"/><rect x="200" y="30" width="130" height="130" rx="12" fill="#00234C" stroke="#9EE2FF"/><circle cx="265" cy="80" r="30" fill="none" stroke="#FCCA36" stroke-width="7"/><circle cx="265" cy="80" r="13" fill="#008FFF"/><rect x="214" y="132" width="34" height="14" rx="7" fill="#FCCA36"/><rect x="254" y="132" width="34" height="14" rx="7" fill="none" stroke="#fff" stroke-opacity=".4"/>
-<text x="30" y="70" font-family="Roboto Flex,Roboto" font-weight="800" font-size="28" fill="#fff">One idea.</text><text x="30" y="102" font-family="Roboto Flex,Roboto" font-weight="800" font-size="28" fill="#fff">Ten ways.</text>
-<rect x="30" y="145" width="5" height="10" rx="2.5" fill="#FCCA36"/><rect x="39" y="139" width="5" height="22" rx="2.5" fill="#008FFF"/><rect x="48" y="135" width="5" height="30" rx="2.5" fill="#008FFF"/><rect x="57" y="142" width="5" height="16" rx="2.5" fill="#008FFF"/><rect x="66" y="137" width="5" height="26" rx="2.5" fill="#FCCA36"/><rect x="75" y="133" width="5" height="34" rx="2.5" fill="#008FFF"/><rect x="84" y="144" width="5" height="12" rx="2.5" fill="#008FFF"/><rect x="93" y="138" width="5" height="24" rx="2.5" fill="#008FFF"/><rect x="102" y="135" width="5" height="30" rx="2.5" fill="#FCCA36"/><rect x="111" y="141" width="5" height="18" rx="2.5" fill="#008FFF"/><rect x="120" y="136" width="5" height="28" rx="2.5" fill="#008FFF"/><rect x="129" y="143" width="5" height="14" rx="2.5" fill="#008FFF"/><rect x="138" y="140" width="5" height="20" rx="2.5" fill="#FCCA36"/><rect x="147" y="134" width="5" height="32" rx="2.5" fill="#008FFF"/><rect x="156" y="142" width="5" height="16" rx="2.5" fill="#008FFF"/></svg></div><div class="tx"><span class="k">Mood C</span><h2>The Studio</h2><p>Bold, modern and media-led. Shows the repurposing idea: one piece, many formats.</p><ul><li>Main: topic tiles, featured posts, series band, filterable library, podcast band</li><li>Category: start-here panel, filterable library, about this topic</li><li>Series: episode-style list with read, listen and watch</li><li>Article: media tabs, chapter bar, "get this as" panel</li></ul><div class="go"><a href="c/index.html">Main blog</a><a href="c/category.html">Category</a><a href="c/series.html">Series</a><a href="c/post.html">Article</a></div></div></div></div>
-<div class="req"><div><h2>Main blog page: what Amy asked for</h2><ul>
+<h1>The new <span class="hl" style="color:#fff">Content 10x blog</span></h1>
+<p>The four page designs for the new blog. Post titles, topics, dates and featured picks are real. Nothing here is live.</p></div></header>
+<main class="w"><div class="four"><a href="a/index.html"><b>Main blog</b><span>Topic hubs, featured posts, featured series, all posts and the newsletter.</span></a><a href="a/category.html"><b>Category</b><span>One page per hub: intro, start-here picks, every article, about this topic.</span></a><a href="a/series.html"><b>Series</b><span>The 7-part B2B Content Strategy series, in order, with a summary of each part.</span></a><a href="a/post.html"><b>Article</b><span>Part 7 of the series: contents, key takeaways and calls to action.</span></a></div>
+<div class="req"><div><h2>Main blog page</h2><ul>
 <li><span class="ok">&#10003;</span> <b>Categories / hubs</b> laid out clearly, each one going through to its hub page</li>
-<li><span class="ok">&#10003;</span> <b>Featured posts</b>, from the 21 posts tagged Featured on staging (3 per hub)</li>
+<li><span class="ok">&#10003;</span> <b>Featured posts</b>, from the posts tagged Featured on staging (3 per hub)</li>
 <li><span class="ok">&#10003;</span> <b>A featured series</b>: The B2B Content Strategy series, linking to its series page</li>
 <li><span class="ok">&#10003;</span> <b>All posts</b>, with topic and format filters</li>
 <li><span class="ok">&#10003;</span> <b>Lead gen</b>: the newsletter sign-up at the bottom of every page</li></ul></div>
-<div><h2>What changed from round 1</h2><ul>
-<li>B (The Journal), D (The Library) and E (The Playbook) blog pages are dropped</li>
-<li>New category page for A and C. It works for all 7 hubs (use the "Other hubs" links)</li>
-<li>New series page for A and C</li>
-<li>Article pages link up to their hub and series</li>
-<li>Every page has a <b>Show copy to write</b> button in the top bar</li></ul></div></div>
+<div><h2>How to look through it</h2><ul>
+<li>Use the links in the dark bar at the top of each page to move between the four pages</li>
+<li>The category page works for all 7 hubs: use the "Other hubs" links</li>
+<li>Press <b>Show copy to write</b> to see every piece of text the team needs to write</li></ul></div></div>
 <div class="copyb"><div><h2>Copy checklist for the team</h2><p>Every piece of text the team needs to write or sign off, page by page, with a rough length. The codes (M1, C2, S5...) match the orange labels you see when you press "Show copy to write" on any page.</p></div><a href="copy.html">Open the checklist</a></div>
-<div class="arts"><h2>All five article pages, for the team review</h2><p>Amy liked all of the article pages, so they all stay. Any article page can go with any blog mood.</p><div class="row"><a href="a/post.html">A. The Hub article</a><a href="b/post.html">B. The Journal article</a><a href="c/post.html">C. The Studio article</a><a href="d/post.html">D. The Library article</a><a href="e/post.html">E. The Playbook article</a></div></div>
 <div class="notes">
-<div><b>Same brand, two moods</b>Both use the header, footer, newsletter, buttons, blue gradient and Roboto fonts from content10x.com, so the blog feels like the same website.</div>
-<div><b>Mix and match</b>We can take the main page from one mood and the article page from another, or move single sections across.</div>
-<div><b>How it goes live</b>The chosen design is built into the WordPress blog as custom templates on staging first, and only goes live after your OK.</div>
+<div><b>Same brand</b>The header, footer, newsletter, buttons, blue gradient and Roboto fonts match content10x.com, so the blog feels like the same website.</div>
+<div><b>Draft copy</b>Where the pages show real-looking text, it is a first draft. The team rewrites it or signs it off.</div>
+<div><b>How it goes live</b>The design is built into the WordPress blog as custom templates on staging first, and only goes live after your OK.</div>
 </div></main>
 <script>
 (function(){const M=window.COPYMAP||[];M.forEach(([sel,lab])=>{const e=document.querySelector(sel);if(e&&!e.dataset.copy)e.dataset.copy=lab});
